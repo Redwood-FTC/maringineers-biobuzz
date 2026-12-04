@@ -25,7 +25,8 @@ public class Hardware {
     public DcMotorEx rightFrontDriveMotor;
     public DcMotorEx rightRearDriveMotor;
 
-    public DcMotorEx launchMotor;
+    public DcMotorEx pollenLaunchMotor;
+    public DcMotorEx nectarLaunchMotor;
     public DcMotorEx intakeMotor;
 
     public CRServo leftBeltServo;
@@ -92,7 +93,8 @@ public class Hardware {
         leftRearDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftRearDriveMotor");
         rightFrontDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightFrontDriveMotor");
         rightRearDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightRearDriveMotor");
-        launchMotor = opMode.hardwareMap.get(DcMotorEx.class, "launchMotor");
+        nectarLaunchMotor = opMode.hardwareMap.get(DcMotorEx.class, "nectarLaunchMotor");
+        pollenLaunchMotor = opMode.hardwareMap.get(DcMotorEx.class, "pollenLaunchMotor");
 
         intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
 
@@ -110,11 +112,18 @@ public class Hardware {
                 rightRearDriveMotor, intakeMotor}) {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{launchMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor}) {
             // temporary, for debugging position
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{launchMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor}) {
+            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        }
+        for (DcMotorEx motor : new DcMotorEx[]{pollenLaunchMotor}) {
+            // temporary, for debugging position
+            motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        }
+        for (DcMotorEx motor : new DcMotorEx[]{pollenLaunchMotor}) {
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
         for (DcMotorEx motor : new DcMotorEx[]{leftFrontDriveMotor, leftRearDriveMotor,
@@ -141,10 +150,10 @@ public class Hardware {
     }
 
     /**
-     * Stops power to the launch motor
+     * Stops power to the launch motors
      */
     public void launchMotorSetStop() {
-        launchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        
+        nectarLaunchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        pollenLaunchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 }

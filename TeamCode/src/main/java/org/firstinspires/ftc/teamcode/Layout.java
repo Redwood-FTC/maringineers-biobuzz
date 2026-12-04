@@ -26,7 +26,7 @@ public class Layout {
 
     /**
      * Returns whether a on gamepad1 is pressed
-     * @return whether a on gamepad 1 is presssed
+     * @return whether a on gamepad 1 is pressed
      */
     public boolean intake() {
         return gamepad1.a;
@@ -112,7 +112,7 @@ public class Layout {
         if (gamepad1.dpad_down && !decreaseLaunchSpeedPressed) {
             decreaseLaunchSpeedPressed = true;
             return true;
-        } else if (!gamepad1.dpad_up && decreaseLaunchSpeedPressed) {
+        } else if (!gamepad1.dpad_down && decreaseLaunchSpeedPressed) {
             decreaseLaunchSpeedPressed = false;
         }
         return false;

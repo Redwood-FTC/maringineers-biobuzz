@@ -67,7 +67,7 @@ public class Control {
         hardware = new Hardware(opMode);
         limelight = new Limelight(opMode, hardware, telemetryM);
         drive = new Drive(opMode, hardware, layout, limelight);
-        launch = new Launch(hardware.launchMotor, layout, hardware);
+        launch = new Launch(hardware.pollenLaunchMotor, hardware.nectarLaunchMotor, layout, hardware, -0.4, -0.4);
         intake = new Intake(opMode, hardware, layout);
 
         update();
@@ -89,7 +89,7 @@ public class Control {
     }
 
     /**
-     * Stops the robot and launch motor
+     * Stops the robot and launch motors
      */
     private void stopped() {
         drive.stopRobot();

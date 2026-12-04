@@ -22,8 +22,9 @@ public class Limelight {
 
     /**
      * Initialises the limelight class
-     * @param opMode the opMode object
-     * @param hardware the hardware object
+     *
+     * @param opMode     the opMode object
+     * @param hardware   the hardware object
      * @param telemetryM the telemetry object
      */
     public Limelight(OpMode opMode, Hardware hardware, TelemetryManager telemetryM) {
@@ -36,6 +37,7 @@ public class Limelight {
 
     /**
      * Updates what the limelight sees
+     *
      * @param colour whether the robot is part of red or blue alliance
      */
     public void update(Colour colour) {
@@ -79,7 +81,7 @@ public class Limelight {
                 //     continue;
                 // }
                 if (target.getFiducialId() < this.target.getFiducialId()) {
-                this.target = target;
+                    this.target = target;
                 }
                 opMode.telemetry.addLine("found apriltag");
                 telemetryM.debug("skew: ", target.getSkew());
@@ -125,32 +127,33 @@ public class Limelight {
             telemetryM.debug("targetYDegrees", target.getTargetYDegrees());
             telemetryM.debug("targetXDegreesNoCrosshair", target.getTargetXDegreesNoCrosshair());
             telemetryM.debug("targetYDegreesNoCrosshair", target.getTargetYDegreesNoCrosshair());
-        //     // camposetargspace z .75-2ish for shooting
+            //     // camposetargspace z .75-2ish for shooting
 
-        //     if (Math.abs(result.getTx()) < 4) {
-        //         telemetryM.debug("can shoot");
+            //     if (Math.abs(result.getTx()) < 4) {
+            //         telemetryM.debug("can shoot");
 
-        //         // if we're close, use one range
-        //         // if we're far, use another
+            //         // if we're close, use one range
+            //         // if we're far, use another
 
-        //         // TODO: get the led working
-        //         // hardwhare.canShootLed.setState(false);
-        //         // hardware.canShootLedServo.setPower(0);
-        //         // hardware.canShootLedServo.setPosition(1.0);
-        //     } else {
-        //         telemetryM.debug("can't shoot");
-        //         // hardware.canShootLed.setState(true);
-        //         // hardware.canShootLED.enable(false);
-        //         // hardware.canShootLedServo.setPower(0);
-        //         // hardware.canShootLedServo.setPosition(0.5);
-        //     }
-        // } else {
-        //     opMode.telemetry.addLine("no pose");
+            //         // TODO: get the led working
+            //         // hardwhare.canShootLed.setState(false);
+            //         // hardware.canShootLedServo.setPower(0);
+            //         // hardware.canShootLedServo.setPosition(1.0);
+            //     } else {
+            //         telemetryM.debug("can't shoot");
+            //         // hardware.canShootLed.setState(true);
+            //         // hardware.canShootLED.enable(false);
+            //         // hardware.canShootLedServo.setPower(0);
+            //         // hardware.canShootLedServo.setPosition(0.5);
+            //     }
+            // } else {
+            //     opMode.telemetry.addLine("no pose");
         }
     }
 
     /**
-     * Gets the x angle fromm the target
+     * Gets the x angle from the target
+     *
      * @return the x angle from the target
      */
     public double angle_from_target() {
@@ -164,6 +167,7 @@ public class Limelight {
 
     /**
      * Gets the target's x position
+     *
      * @return target x position
      */
     public double targetDx() {
@@ -172,6 +176,7 @@ public class Limelight {
 
     /**
      * Gets the target's z position
+     *
      * @return target z position
      */
     public double targetDz() {
@@ -180,6 +185,7 @@ public class Limelight {
 
     /**
      * Gets whether the target has been found
+     *
      * @return whether the target is found
      */
     public boolean foundTarget() {
@@ -194,6 +200,7 @@ public class Limelight {
 
     /**
      * Returns whether the limelight result is valid
+     *
      * @return whether the result is valid
      */
     public boolean resultValid() {
@@ -202,6 +209,7 @@ public class Limelight {
 
     /**
      * Gets a limelight result
+     *
      * @return the limelight result
      */
     public LLResult result() {
