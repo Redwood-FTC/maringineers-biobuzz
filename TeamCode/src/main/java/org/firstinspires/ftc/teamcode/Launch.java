@@ -22,14 +22,16 @@ public class Launch {
 
     /**
      * Initialises the launch motors
-     * @param pollenMotor pollen motor object
-     * @param nectarMotor nectar motor object
-     * @param layout layout object
-     * @param hardware hardware object
+     *
+     * @param pollenMotor        pollen motor object
+     * @param nectarMotor        nectar motor object
+     * @param layout             layout object
+     * @param hardware           hardware object
      * @param pollenInitialSpeed initial speed for pollen motor
      * @param nectarInitialSpeed initial speed for nectar motor
      */
-    public Launch(DcMotorEx pollenMotor, DcMotorEx nectarMotor, Layout layout, Hardware hardware, double pollenInitialSpeed, double nectarInitialSpeed) {
+    public Launch(DcMotorEx pollenMotor, DcMotorEx nectarMotor, Layout layout, Hardware hardware,
+                  double pollenInitialSpeed, double nectarInitialSpeed) {
         this.pollenMotor = pollenMotor;
         this.nectarMotor = nectarMotor;
         this.layout = layout;
@@ -96,6 +98,7 @@ public class Launch {
 
     /**
      * Sends telemetry to the driver station
+     *
      * @param telemetry the telemetry object from the Telemetry class
      */
     public void tel(Telemetry telemetry) {
