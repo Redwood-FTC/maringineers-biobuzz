@@ -87,8 +87,7 @@ public class Hardware {
      * Initialises the motors.
      */
     private void initMotors() {
-        // keep empty loops; they exist for posterity for easy changing of
-        // settings
+        // Keep empty loops; they exist for posterity for easy setting changes
         leftFrontDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftFrontDriveMotor");
         leftRearDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftRearDriveMotor");
         rightFrontDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightFrontDriveMotor");
@@ -98,8 +97,7 @@ public class Hardware {
 
         intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
 
-        // each side is flipped in comparison to the other, so set the right side to reverse
-        // TODO: determine what we want for this
+        // Each side is flipped in comparison to the other, so set the right side to reverse
         for (DcMotorEx motor : new DcMotorEx[]{rightRearDriveMotor, rightFrontDriveMotor,
                 leftFrontDriveMotor}) {
             motor.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -112,18 +110,11 @@ public class Hardware {
                 rightRearDriveMotor, intakeMotor}) {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor, pollenLaunchMotor}) {
             // temporary, for debugging position
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor}) {
-            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        }
-        for (DcMotorEx motor : new DcMotorEx[]{pollenLaunchMotor}) {
-            // temporary, for debugging position
-            motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        }
-        for (DcMotorEx motor : new DcMotorEx[]{pollenLaunchMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor, pollenLaunchMotor}) {
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
         for (DcMotorEx motor : new DcMotorEx[]{leftFrontDriveMotor, leftRearDriveMotor,
