@@ -12,9 +12,10 @@ public class Intake {
 
     /**
      * Initialises the intake class
-     * @param opMode the opMode object
+     *
+     * @param opMode   the opMode object
      * @param hardware the hardware object
-     * @param layout the layout object
+     * @param layout   the layout object
      */
     public Intake(OpMode opMode, Hardware hardware, Layout layout) {
         this.opMode = opMode;
@@ -30,14 +31,6 @@ public class Intake {
             hardware.intakeMotor.setPower(1);
         } else {
             hardware.intakeMotor.setPower(0);
-        }
-
-        if (layout.belt()) {
-            hardware.leftBeltServo.setPower(1);
-            hardware.rightBeltServo.setPower(1);
-        } else {
-            hardware.leftBeltServo.setPower(0);
-            hardware.rightBeltServo.setPower(0);
         }
     }
 }

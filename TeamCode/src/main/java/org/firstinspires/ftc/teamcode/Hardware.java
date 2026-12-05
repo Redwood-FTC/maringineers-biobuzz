@@ -27,9 +27,6 @@ public class Hardware {
     public DcMotorEx nectarLaunchMotor;
     public DcMotorEx intakeMotor;
 
-    public CRServo leftBeltServo;
-    public CRServo rightBeltServo;
-
     public Limelight3A limelight;
 
     /**
@@ -42,7 +39,6 @@ public class Hardware {
 
         // MAKE MORE FUNCTIONS AS NEEDED, DO NOT PUT SPECIFIC INITIALIZATION IN
         // THE CONSTRUCTOR ITSELF, OR IN ANY OTHER CLASS
-        initServos();
         initEncoders();
         initMotors();
         initLimelight();
@@ -57,22 +53,6 @@ public class Hardware {
     }
 
     private void initDigitalDevices() {
-    }
-
-    /**
-     * Initialises the servos.
-     */
-    private void initServos() {
-        leftBeltServo = opMode.hardwareMap.get(CRServo.class, "leftBeltServo");
-        rightBeltServo = opMode.hardwareMap.get(CRServo.class, "rightBeltServo");
-
-        for (CRServo servo : new CRServo[]{rightBeltServo}) {
-            servo.setDirection(CRServo.Direction.REVERSE);
-        }
-
-        for (CRServo servo : new CRServo[]{leftBeltServo}) {
-            servo.setDirection(CRServo.Direction.FORWARD);
-        }
     }
 
     /**
