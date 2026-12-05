@@ -77,10 +77,10 @@ public class Hardware {
 
         // Each side is flipped in comparison to the other, so set the right side to reverse
         for (DcMotorEx motor : new DcMotorEx[]{rightRearDriveMotor, rightFrontDriveMotor,
-                leftFrontDriveMotor}) {
+                leftFrontDriveMotor, pollenLaunchMotor}) {
             motor.setDirection(DcMotorSimple.Direction.FORWARD);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{leftRearDriveMotor, intakeMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{leftRearDriveMotor, intakeMotor, nectarLaunchMotor}) {
             motor.setDirection(DcMotorSimple.Direction.REVERSE);
         }
 
