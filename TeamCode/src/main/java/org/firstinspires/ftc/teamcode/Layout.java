@@ -40,8 +40,6 @@ public class Layout {
         return gamepad1.b;
     }
 
-    // TODO: tune this, if necessary so it feels better
-
     /**
      * Controls driving the robot forward/back.
      *
@@ -64,10 +62,6 @@ public class Layout {
      */
     public double driveYawAmount() {
         return gamepad1.left_trigger - gamepad1.right_trigger;
-    }
-
-    public boolean belt() {
-      return gamepad1.y;
     }
 
     // TODO: DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC

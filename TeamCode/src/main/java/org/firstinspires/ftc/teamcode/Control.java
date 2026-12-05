@@ -144,7 +144,6 @@ public class Control {
     private void runTele() {
         drive.gamepadDrive();
         intake.runGamepad();
-
         launch.runGamepad();
     }
 }
