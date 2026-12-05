@@ -7,12 +7,10 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
-// TODO: do we want to have the methods to specifically control the physical
-// hardware in here, or in the more specific class?
-// determine that once we start doing some of that --- if it's pretty
-// painless, leave it in other classes, if it requires lots of code
-// just for specifically controlling the hardware, move it here
-// also, code reuse, if necessary
+// TODO: do we want to have the methods to specifically control the physical hardware in here, or in
+//  the more specific class? Determine that once we start doing some of that - if it's pretty
+//  painless, leave it in other classes, if it requires lots of code just for specifically controlling
+//  the hardware, move it here. Also, code reuse, if necessary
 
 /**
  * Initiates the hardware, holds the references to it, and has constants for various positions to
