@@ -20,6 +20,10 @@ public class Launch {
     private double pollenTmpSpeed;
     private double nectarTmpSpeed;
 
+    // private double speed = -0.48;
+    // private double targetSpeed;
+    // private double tmpSpeed = speed;
+
     /**
      * Initialises the launch motors
      *
@@ -40,16 +44,20 @@ public class Launch {
         this.nectarSpeed = nectarInitialSpeed;
         this.pollenTmpSpeed = pollenInitialSpeed;
         this.nectarTmpSpeed = nectarInitialSpeed;
+
+        updateSpeeds();
     }
 
     /**
      * Updates the launch motor speeds
      */
     private void updateSpeeds() {
-        pollenTargetSpeed = pollenSpeed * pollenMotor.getMotorType().getMaxRPM()
-                * pollenMotor.getMotorType().getTicksPerRev() / 60.0;
-        nectarTargetSpeed = nectarSpeed * nectarMotor.getMotorType().getMaxRPM()
-                * nectarMotor.getMotorType().getTicksPerRev() / 60.0;
+        // pollenTargetSpeed = pollenSpeed * pollenMotor.getMotorType().getMaxRPM()
+        //         * pollenMotor.getMotorType().getTicksPerRev() / 60.0;
+        // nectarTargetSpeed = nectarSpeed * nectarMotor.getMotorType().getMaxRPM()
+        //         * nectarMotor.getMotorType().getTicksPerRev() / 60.0;
+        pollenTargetSpeed = pollenSpeed * pollenMotor.getMotorType().getAchievableMaxTicksPerSecond();
+        nectarTargetSpeed = nectarSpeed * nectarMotor.getMotorType().getAchievableMaxTicksPerSecond();
         pollenTmpSpeed = pollenSpeed;
         nectarTmpSpeed = nectarSpeed;
     }
@@ -77,8 +85,25 @@ public class Launch {
             nectarTmpSpeed = 0;
         }
 
-        pollenMotor.setPower(pollenTmpSpeed);
-        nectarMotor.setPower(nectarTmpSpeed);
+        // pollenMotor.setPower(pollenTmpSpeed);
+        // nectarMotor.setPower(nectarTmpSpeed);
+
+        pollenMotor.setVelocity(pollenTargetSpeed);
+        nectarMotor.setVelocity(nectarTargetSpeed);
+
+        // // TODO, figure out details
+        // // motor.setVelocity(targetSpeed);
+        // motor.setPower(tmpSpeed);
+
+        runMediator();
+    }
+
+    private void runMediator() {
+        if (layout.feed()) {
+            hardware.mediatorServo.setPosition(1);
+        } else {
+            hardware.mediatorServo.setPosition(0);
+        }
     }
 
     /**
@@ -113,5 +138,12 @@ public class Launch {
         telemetry.addData("Nectar Launch power", nectarTmpSpeed);
         telemetry.addData("Nectar Launch actual (ticks/s)", nectarMotor.getVelocity());
         telemetry.addData("Nectar Launch position (ticks)", nectarMotor.getCurrentPosition());
+        // // telemetry.addData("Launch toggled on", toggledOn);
+        // telemetry.addData("Launch speed", speed);
+        // // telemetry.debug("Launch speed", speed);
+        // telemetry.addData("Launch target (ticks/s)", targetSpeed);
+        // telemetry.addData("Launch power (ticks/s)", tmpSpeed);
+        // telemetry.addData("Launch actual (ticks/s)", motor.getVelocity());
+        // telemetry.addData("Launch position (ticks)", motor.getCurrentPosition());
     }
 }

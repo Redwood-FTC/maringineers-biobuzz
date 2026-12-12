@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.Servo;
 
 // TODO: do we want to have the methods to specifically control the physical hardware in here, or in
 //  the more specific class? Determine that once we start doing some of that - if it's pretty
@@ -28,8 +29,9 @@ public class Hardware {
     public DcMotorEx nectarLaunchMotor;
     public DcMotorEx intakeMotor;
 
-    public Servo kickServo;
-    public CRServo flapperServo;
+    // public CRServo leftBeltServo;
+    // public CRServo rightBeltServo;
+    public Servo mediatorServo;
 
     public Limelight3A limelight;
 
@@ -61,6 +63,24 @@ public class Hardware {
     }
 
     /**
+     * Initialises the servos.
+     */
+    private void initServos() {
+        // leftBeltServo = opMode.hardwareMap.get(CRServo.class, "leftBeltServo");
+        // rightBeltServo = opMode.hardwareMap.get(CRServo.class, "rightBeltServo");
+
+        mediatorServo = opMode.hardwareMap.get(Servo.class, "mediatorServo");
+
+        for (Servo servo : new Servo[]{}) {
+            servo.setDirection(Servo.Direction.REVERSE);
+        }
+
+        // for (Servo servo : new Servo[]{mediatorServo}) {
+        //     servo.setDirection(Servo.Direction.FORWARD);
+        // }
+    }
+
+    /**
      * Initialises the encoders.
      */
     private void initEncoders() {
@@ -69,19 +89,6 @@ public class Hardware {
     /**
      * Initialises the servos.
      */
-    private void initServos() {
-        kickServo = opMode.hardwareMap.get(Servo.class, "kickServo");
-        kickServo.setPosition(0.0);
-
-        for (CRServo servo : new CRServo[]{}) {
-            servo.setDirection(CRServo.Direction.REVERSE);
-        }
-
-        for (CRServo servo : new CRServo[]{flapperServo}) {
-            servo.setDirection(CRServo.Direction.FORWARD); // TODO: test if this is right
-        }
-    }
-
     /**
      * Initialises the motors.
      */
@@ -91,11 +98,23 @@ public class Hardware {
         leftRearDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftRearDriveMotor");
         rightFrontDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightFrontDriveMotor");
         rightRearDriveMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightRearDriveMotor");
+
         nectarLaunchMotor = opMode.hardwareMap.get(DcMotorEx.class, "nectarLaunchMotor");
         pollenLaunchMotor = opMode.hardwareMap.get(DcMotorEx.class, "pollenLaunchMotor");
 
-        intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
+        // intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
 
+        // custom pidf config
+        PIDFCoefficients pidf = new PIDFCoefficients(100, 0, 0, 13));
+
+        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor, pollenLaunchMotor}) {
+            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
+        }
+
+        // TODo: print these coeffs
+
+        // normal motor config
         for (DcMotorEx motor : new DcMotorEx[]{rightRearDriveMotor, rightFrontDriveMotor,
                 leftFrontDriveMotor, pollenLaunchMotor}) {
             motor.setDirection(DcMotorSimple.Direction.FORWARD);

@@ -65,7 +65,11 @@ public class Layout {
      * @return whether a on gamepad 1 is pressed
      */
     public boolean intake() {
-        return gamepad1.a;
+        return gamepad1.right_bumper;
+    }
+
+    public boolean intakeRev() {
+        return gamepad1.left_bumper;
     }
 
     /**
@@ -102,16 +106,34 @@ public class Layout {
         return gamepad1.left_trigger - gamepad1.right_trigger;
     }
 
-    // TODO: DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
+    // public boolean belt() {
+    //   return gamepad1.y;
+    // }
 
-    boolean launch = false;
-    boolean launchPressed = false;
+    boolean feed = false;
+    boolean feedPressed = false;
+    public boolean feed() {
+      //   if (gamepad1.y && !feedPressed) {
+      //       feed = !feed;
+      //       feedPressed = true;
+      //   } else if (!gamepad1.y && feedPressed) {
+      //       feedPressed = false;
+      //   }
+
+      // return feed;
+      return gamepad1.y;
+    }
+
+    // TODO
+    // DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
 
     /**
      * Runs the launch motor.
      *
      * @return whether X is pressed
      */
+    boolean launch = false;
+    boolean launchPressed = false;
     public boolean launch() {
         if (gamepad1.x && !launchPressed) {
             launch = !launch;
@@ -122,13 +144,28 @@ public class Layout {
         return launch;
     }
 
-    boolean increaseLaunchSpeedPressed = false;
+    boolean swapFront = false;
+    boolean swapFrontPressed = false;
+    public boolean swapFront() {
+        // TODO: this button is temporary/to be decided as we figure out our
+        // actual layout
+
+        if (gamepad1.a && !swapFrontPressed) {
+            swapFront = !swapFront;
+            swapFrontPressed = true;
+        } else if (!gamepad1.a && swapFrontPressed) {
+            swapFrontPressed = false;
+        }
+
+      return swapFront;
+    }
 
     /**
      * Increases launch speed
      *
      * @return if launch speed should be increased
      */
+    boolean increaseLaunchSpeedPressed = false;
     public boolean increaseLaunchSpeed() {
         if (gamepad1.dpad_up && !increaseLaunchSpeedPressed) {
             increaseLaunchSpeedPressed = true;
