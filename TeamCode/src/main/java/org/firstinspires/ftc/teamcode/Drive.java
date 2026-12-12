@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 import static org.firstinspires.ftc.teamcode.Control.Colour;
 import static org.firstinspires.ftc.teamcode.Control.Distance;
 
@@ -19,7 +20,7 @@ public class Drive {
 
     // private Follower follower;
 
-    private int swapFront = -1;
+    private int swapFront = -1; // TODO: front, not swapFront, clarify which direction is which
     private double drivePower = 1;
     private double autoStartTime = -1;
 
@@ -51,7 +52,7 @@ public class Drive {
     }
 
     /**
-    * Updates the follower
+     * Updates the follower
      */
     public void update() {
         // follower.update();
@@ -59,6 +60,7 @@ public class Drive {
 
     /**
      * Sends telemetry to the driver station
+     *
      * @param telemetry the telemetry object
      */
     public void tel(Telemetry telemetry) {
@@ -88,8 +90,10 @@ public class Drive {
     private double dz;
 
     // TODO: write initial procedure for this
+
     /**
      * Aims at the target
+     *
      * @return whether the target has been found
      */
     public boolean aimTarget() {
@@ -186,9 +190,9 @@ public class Drive {
         if (layout.tmpAim()) {
             aimTarget();
         } else {
-        moveRobot(layout.driveForwardAmount(),
-                layout.driveStrafeAmount(),
-                -layout.driveYawAmount());
+            moveRobot(layout.driveForwardAmount(),
+                    layout.driveStrafeAmount(),
+                    -layout.driveYawAmount());
         }
     }
 
@@ -196,11 +200,11 @@ public class Drive {
      * Executes autonomous drive routine based on distance and alliance colour:
      * - CLOSE (RED / BLUE): Move left for 1.5 seconds.
      * - FAR (RED / BLUE): Drive forward for 5 seconds.
-     *
+     * <p>
      * So far all it does is park.
      *
      * @param distance CLOSE or FAR
-     * @param colour RED or BLUE
+     * @param colour   RED or BLUE
      */
     public void runAuto(Distance distance, Colour colour) {
         if (autoStartTime == -1) {
