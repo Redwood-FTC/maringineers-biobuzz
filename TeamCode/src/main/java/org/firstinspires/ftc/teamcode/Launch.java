@@ -11,7 +11,7 @@ public class Launch {
     private final DcMotorEx motor;
     private final Layout layout;
     private Hardware hardware;
-    private double speed = -0.4;
+    private double speed = -0.48;
     private double targetSpeed;
     private double tmpSpeed = speed;
 
@@ -65,6 +65,16 @@ public class Launch {
         // TODO, figure out details
         // motor.setVelocity(targetSpeed);
         motor.setPower(tmpSpeed);
+
+        runMediator();
+    }
+
+    private void runMediator() {
+        // if (layout.feed()) {
+        //     hardware.mediatorServo.setPosition(.5);
+        // } else {
+        //     hardware.mediatorServo.setPosition(.5);
+        // }
     }
 
     /**
@@ -85,6 +95,7 @@ public class Launch {
     public void tel(Telemetry telemetry) {
         // telemetry.addData("Launch toggled on", toggledOn);
         telemetry.addData("Launch speed", speed);
+        // telemetry.debug("Launch speed", speed);
         telemetry.addData("Launch target (ticks/s)", targetSpeed);
         telemetry.addData("Launch power (ticks/s)", tmpSpeed);
         telemetry.addData("Launch actual (ticks/s)", motor.getVelocity());

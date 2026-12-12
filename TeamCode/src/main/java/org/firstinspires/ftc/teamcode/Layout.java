@@ -29,7 +29,11 @@ public class Layout {
      * @return whether a on gamepad 1 is presssed
      */
     public boolean intake() {
-        return gamepad1.a;
+        return gamepad1.right_bumper;
+    }
+
+    public boolean intakeRev() {
+        return gamepad1.left_bumper;
     }
 
     /**
@@ -66,19 +70,33 @@ public class Layout {
         return gamepad1.left_trigger - gamepad1.right_trigger;
     }
 
-    public boolean belt() {
+    // public boolean belt() {
+    //   return gamepad1.y;
+    // }
+
+    boolean feed = false;
+    boolean feedPressed = false;
+    public boolean feed() {
+      //   if (gamepad1.y && !feedPressed) {
+      //       feed = !feed;
+      //       feedPressed = true;
+      //   } else if (!gamepad1.y && feedPressed) {
+      //       feedPressed = false;
+      //   }
+
+      // return feed;
       return gamepad1.y;
     }
 
     // TODO
     // DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
 
-    boolean launch = false;
-    boolean launchPressed = false;
     /**
      * Runs the launch motor.
      * @return whether X is pressed
      */
+    boolean launch = false;
+    boolean launchPressed = false;
     public boolean launch() {
         // TODO: this button is temporary/to be decided as we figure out our
         // actual layout
@@ -91,6 +109,22 @@ public class Layout {
         }
 
       return launch;
+    }
+
+    boolean swapFront = false;
+    boolean swapFrontPressed = false;
+    public boolean swapFront() {
+        // TODO: this button is temporary/to be decided as we figure out our
+        // actual layout
+
+        if (gamepad1.a && !swapFrontPressed) {
+            swapFront = !swapFront;
+            swapFrontPressed = true;
+        } else if (!gamepad1.a && swapFrontPressed) {
+            swapFrontPressed = false;
+        }
+
+      return swapFront;
     }
 
     /**
@@ -117,7 +151,7 @@ public class Layout {
         if (gamepad1.dpad_down && !decreaseLaunchSpeedPressed) {
             decreaseLaunchSpeedPressed = true;
             return true;
-        } else if (!gamepad1.dpad_up && decreaseLaunchSpeedPressed) {
+        } else if (!gamepad1.dpad_down && decreaseLaunchSpeedPressed) {
             decreaseLaunchSpeedPressed = false;
         }
         return false;

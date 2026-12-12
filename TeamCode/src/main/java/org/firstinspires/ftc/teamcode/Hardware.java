@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.Servo;
 
 // TODO: do we want to have the methods to specifically control the physical
 // hardware in here, or in the more specific class?
@@ -28,8 +29,9 @@ public class Hardware {
     public DcMotorEx launchMotor;
     public DcMotorEx intakeMotor;
 
-    public CRServo leftBeltServo;
-    public CRServo rightBeltServo;
+    // public CRServo leftBeltServo;
+    // public CRServo rightBeltServo;
+    public Servo mediatorServo;
 
     public Limelight3A limelight;
 
@@ -64,16 +66,18 @@ public class Hardware {
      * Initialises the servos.
      */
     private void initServos() {
-        leftBeltServo = opMode.hardwareMap.get(CRServo.class, "leftBeltServo");
-        rightBeltServo = opMode.hardwareMap.get(CRServo.class, "rightBeltServo");
+        // leftBeltServo = opMode.hardwareMap.get(CRServo.class, "leftBeltServo");
+        // rightBeltServo = opMode.hardwareMap.get(CRServo.class, "rightBeltServo");
 
-        for (CRServo servo : new CRServo[]{rightBeltServo}) {
-            servo.setDirection(CRServo.Direction.REVERSE);
+        mediatorServo = opMode.hardwareMap.get(Servo.class, "mediatorServo");
+
+        for (Servo servo : new Servo[]{}) {
+            servo.setDirection(Servo.Direction.REVERSE);
         }
 
-        for (CRServo servo : new CRServo[]{leftBeltServo}) {
-            servo.setDirection(CRServo.Direction.FORWARD);
-        }
+        // for (Servo servo : new Servo[]{mediatorServo}) {
+        //     servo.setDirection(Servo.Direction.FORWARD);
+        // }
     }
 
     /**

@@ -186,8 +186,8 @@ public class Drive {
         if (layout.tmpAim()) {
             aimTarget();
         } else {
-        moveRobot(layout.driveForwardAmount(),
-                layout.driveStrafeAmount(),
+        moveRobot(layout.driveForwardAmount() * (layout.swapFront() ? 1 : -1),
+                layout.driveStrafeAmount() * (layout.swapFront() ? 1 : -1),
                 -layout.driveYawAmount());
         }
     }

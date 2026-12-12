@@ -28,16 +28,18 @@ public class Intake {
     public void runGamepad() {
       if (layout.intake()) {
         hardware.intakeMotor.setPower(1);
+      } else if (layout.intakeRev()) {
+        hardware.intakeMotor.setPower(-1);
       } else {
         hardware.intakeMotor.setPower(0);
       }
 
-      if (layout.belt()) {
-        hardware.leftBeltServo.setPower(1);
-        hardware.rightBeltServo.setPower(1);
-      } else {
-        hardware.leftBeltServo.setPower(0);
-        hardware.rightBeltServo.setPower(0);
-      }
+      // if (layout.belt()) {
+      //   hardware.leftBeltServo.setPower(1);
+      //   hardware.rightBeltServo.setPower(1);
+      // } else {
+      //   hardware.leftBeltServo.setPower(0);
+      //   hardware.rightBeltServo.setPower(0);
+      // }
     }
 }

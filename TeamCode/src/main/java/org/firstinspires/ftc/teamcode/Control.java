@@ -145,5 +145,12 @@ public class Control {
         intake.runGamepad();
 
         launch.runGamepad();
+
+        if (layout.feed()) {
+            hardware.mediatorServo.setPosition(.5);
+        } else {
+            hardware.mediatorServo.setPosition(0);
+        }
+        
     }
 }
