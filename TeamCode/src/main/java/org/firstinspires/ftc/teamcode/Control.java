@@ -36,8 +36,7 @@ public class Control {
         AUTO,
     }
 
-    // Enabled once the robot mode has been started --- i.e. don't do anything
-    // of import until then
+    // Enabled once the robot mode has been started --- i.e. don't do anything of import until then
     private boolean started = false;
 
     // Used in determining whether to run the tele or auto procedure

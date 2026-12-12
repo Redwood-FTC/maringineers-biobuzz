@@ -9,6 +9,7 @@ public class Intake {
     private Hardware hardware;
     private OpMode opMode;
     private Layout layout;
+    private boolean kickServoState = false; // false = 0, true = 1
 
     /**
      * Initialises the intake class
@@ -21,6 +22,9 @@ public class Intake {
         this.opMode = opMode;
         this.hardware = hardware;
         this.layout = layout;
+
+        kickServoState = false;
+        hardware.kickServo.setPosition(0.0);
     }
 
     /**
@@ -31,6 +35,14 @@ public class Intake {
             hardware.intakeMotor.setPower(1);
         } else {
             hardware.intakeMotor.setPower(0);
+        }
+
+        if (layout.triggerKickServo()) {
+            kickServoState = !kickServoState;
+            hardware.kickServo.setPosition(kickServoState ? 1.0 : 0.0);
+        }
+        if (layout.triggerFlapperServo()) {
+
         }
     }
 }

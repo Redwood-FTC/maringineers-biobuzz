@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -10,7 +11,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 // TODO: do we want to have the methods to specifically control the physical hardware in here, or in
 //  the more specific class? Determine that once we start doing some of that - if it's pretty
 //  painless, leave it in other classes, if it requires lots of code just for specifically controlling
-//  the hardware, move it here. Also, code reuse, if necessary
+//  the hardware, move it here. Also, code reuse, if necessary.
 
 /**
  * Initiates the hardware, holds the references to it, and has constants for various positions to
@@ -27,6 +28,9 @@ public class Hardware {
     public DcMotorEx nectarLaunchMotor;
     public DcMotorEx intakeMotor;
 
+    public Servo kickServo;
+    public CRServo flapperServo;
+
     public Limelight3A limelight;
 
     /**
@@ -40,6 +44,7 @@ public class Hardware {
         // MAKE MORE FUNCTIONS AS NEEDED, DO NOT PUT SPECIFIC INITIALIZATION IN
         // THE CONSTRUCTOR ITSELF, OR IN ANY OTHER CLASS
         initEncoders();
+        initServos();
         initMotors();
         initLimelight();
         initDigitalDevices();
@@ -62,6 +67,22 @@ public class Hardware {
     }
 
     /**
+     * Initialises the servos.
+     */
+    private void initServos() {
+        kickServo = opMode.hardwareMap.get(Servo.class, "kickServo");
+        kickServo.setPosition(0.0);
+
+        for (CRServo servo : new CRServo[]{}) {
+            servo.setDirection(CRServo.Direction.REVERSE);
+        }
+
+        for (CRServo servo : new CRServo[]{flapperServo}) {
+            servo.setDirection(CRServo.Direction.FORWARD); // TODO: test if this is right
+        }
+    }
+
+    /**
      * Initialises the motors.
      */
     private void initMotors() {
@@ -75,7 +96,6 @@ public class Hardware {
 
         intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
 
-        // Each side is flipped in comparison to the other, so set the right side to reverse
         for (DcMotorEx motor : new DcMotorEx[]{rightRearDriveMotor, rightFrontDriveMotor,
                 leftFrontDriveMotor, pollenLaunchMotor}) {
             motor.setDirection(DcMotorSimple.Direction.FORWARD);

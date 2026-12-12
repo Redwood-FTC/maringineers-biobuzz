@@ -16,6 +16,7 @@ public class Layout {
 
     /**
      * Initialises the OpMode and gamepad objects.
+     *
      * @param opMode the OpMode object
      */
     public Layout(OpMode opMode) {
@@ -24,8 +25,43 @@ public class Layout {
         gamepad2 = opMode.gamepad2;
     }
 
+    boolean kickServoPressed = false;
+
+    /**
+     * Returns whether y on gamepad1 is pressed
+     *
+     * @return whether y on gamepad1 is pressed
+     */
+    public boolean triggerKickServo() {
+        if (gamepad1.y && !kickServoPressed) {
+            kickServoPressed = true;
+            return true;
+        } else if (!gamepad1.y && kickServoPressed) {
+            kickServoPressed = false;
+        }
+        return false;
+    }
+
+    boolean flapperServoPressed = false;
+
+    /**
+     * Returns whether right bumper on gamepad1 is pressed
+     *
+     * @return whether y on gamepad1 is pressed
+     */
+    public boolean triggerFlapperServo() {
+        if (gamepad1.right_bumper && !flapperServoPressed) {
+            flapperServoPressed = true;
+            return true;
+        } else if (!gamepad1.right_bumper && flapperServoPressed) {
+            flapperServoPressed = false;
+        }
+        return false;
+    }
+
     /**
      * Returns whether a on gamepad1 is pressed
+     *
      * @return whether a on gamepad 1 is pressed
      */
     public boolean intake() {
@@ -34,6 +70,7 @@ public class Layout {
 
     /**
      * Returns whether b on gamepad 1 is pressed
+     *
      * @return whether b on gamepad 1 is pressed
      */
     public boolean tmpAim() {
@@ -51,6 +88,7 @@ public class Layout {
 
     /**
      * Controls strafing the robot.
+     *
      * @return how far lef/right
      */
     public double driveStrafeAmount() {
@@ -68,8 +106,10 @@ public class Layout {
 
     boolean launch = false;
     boolean launchPressed = false;
+
     /**
      * Runs the launch motor.
+     *
      * @return whether X is pressed
      */
     public boolean launch() {
@@ -83,8 +123,10 @@ public class Layout {
     }
 
     boolean increaseLaunchSpeedPressed = false;
+
     /**
      * Increases launch speed
+     *
      * @return if launch speed should be increased
      */
     public boolean increaseLaunchSpeed() {
@@ -98,8 +140,10 @@ public class Layout {
     }
 
     boolean decreaseLaunchSpeedPressed = false;
+
     /**
      * Decreases launch speed
+     *
      * @return whether launch speed should be decreased
      */
     public boolean decreaseLaunchSpeed() {
@@ -114,6 +158,7 @@ public class Layout {
 
     /**
      * Sends telemetry to the driver station
+     *
      * @param telemetry object from the Telemetry class
      */
     public void tel(TelemetryManager telemetry) {
