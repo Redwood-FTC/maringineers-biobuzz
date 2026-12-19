@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -102,10 +103,10 @@ public class Hardware {
         nectarLaunchMotor = opMode.hardwareMap.get(DcMotorEx.class, "nectarLaunchMotor");
         pollenLaunchMotor = opMode.hardwareMap.get(DcMotorEx.class, "pollenLaunchMotor");
 
-        // intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
+        intakeMotor = opMode.hardwareMap.get(DcMotorEx.class, "intakeMotor");
 
         // custom pidf config
-        PIDFCoefficients pidf = new PIDFCoefficients(100, 0, 0, 13));
+        PIDFCoefficients pidf = new PIDFCoefficients(100, 0, 0, 13);
 
         for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor, pollenLaunchMotor}) {
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -116,10 +117,10 @@ public class Hardware {
 
         // normal motor config
         for (DcMotorEx motor : new DcMotorEx[]{rightRearDriveMotor, rightFrontDriveMotor,
-                leftFrontDriveMotor, pollenLaunchMotor}) {
+                leftFrontDriveMotor, nectarLaunchMotor}) {
             motor.setDirection(DcMotorSimple.Direction.FORWARD);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{leftRearDriveMotor, intakeMotor, nectarLaunchMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{leftRearDriveMotor, intakeMotor, pollenLaunchMotor}) {
             motor.setDirection(DcMotorSimple.Direction.REVERSE);
         }
 
@@ -131,7 +132,7 @@ public class Hardware {
             // temporary, for debugging position
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         }
-        for (DcMotorEx motor : new DcMotorEx[]{nectarLaunchMotor, pollenLaunchMotor}) {
+        for (DcMotorEx motor : new DcMotorEx[]{}) {
             motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
         for (DcMotorEx motor : new DcMotorEx[]{leftFrontDriveMotor, leftRearDriveMotor,
@@ -161,7 +162,7 @@ public class Hardware {
      * Stops power to the launch motors
      */
     public void launchMotorSetStop() {
-        nectarLaunchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        pollenLaunchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        // nectarLaunchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        // pollenLaunchMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 }

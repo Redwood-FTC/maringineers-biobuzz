@@ -66,8 +66,7 @@ public class Control {
         hardware = new Hardware(opMode);
         limelight = new Limelight(opMode, hardware, telemetryM);
         drive = new Drive(opMode, hardware, layout, limelight);
-        launch = new Launch(hardware.pollenLaunchMotor, hardware.nectarLaunchMotor, layout, hardware,
-                -0.4, -0.4);
+        launch = new Launch(hardware.pollenLaunchMotor, hardware.nectarLaunchMotor, layout, hardware);
         intake = new Intake(opMode, hardware, layout);
 
         update();
@@ -145,11 +144,9 @@ public class Control {
         intake.runGamepad();
         launch.runGamepad();
 
-        if (layout.feed()) {
-            hardware.mediatorServo.setPosition(.5);
-        } else {
-            hardware.mediatorServo.setPosition(0);
-        }
+        // } else {
+        //     hardware.mediatorServo.setPosition(0);
+        // }
         
     }
 }

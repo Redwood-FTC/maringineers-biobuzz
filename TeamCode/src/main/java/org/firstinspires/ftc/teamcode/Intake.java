@@ -9,7 +9,7 @@ public class Intake {
     private Hardware hardware;
     private OpMode opMode;
     private Layout layout;
-    private boolean kickServoState = false; // false = 0, true = 1
+    // private boolean kickServoState = false; // false = 0, true = 1
 
     /**
      * Initialises the intake class
@@ -23,8 +23,8 @@ public class Intake {
         this.hardware = hardware;
         this.layout = layout;
 
-        kickServoState = false;
-        hardware.kickServo.setPosition(0.0);
+        // kickServoState = false;
+        // hardware.kickServo.setPosition(0.0);
     }
 
     /**
