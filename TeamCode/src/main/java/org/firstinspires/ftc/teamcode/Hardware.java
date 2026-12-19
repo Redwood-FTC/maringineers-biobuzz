@@ -67,18 +67,15 @@ public class Hardware {
      * Initialises the servos.
      */
     private void initServos() {
-        // leftBeltServo = opMode.hardwareMap.get(CRServo.class, "leftBeltServo");
-        // rightBeltServo = opMode.hardwareMap.get(CRServo.class, "rightBeltServo");
-
         mediatorServo = opMode.hardwareMap.get(Servo.class, "mediatorServo");
 
         for (Servo servo : new Servo[]{}) {
             servo.setDirection(Servo.Direction.REVERSE);
         }
 
-        // for (Servo servo : new Servo[]{mediatorServo}) {
-        //     servo.setDirection(Servo.Direction.FORWARD);
-        // }
+        for (Servo servo : new Servo[]{}) {
+            servo.setDirection(Servo.Direction.FORWARD);
+        }
     }
 
     /**
@@ -89,9 +86,6 @@ public class Hardware {
 
     /**
      * Initialises the servos.
-     */
-    /**
-     * Initialises the motors.
      */
     private void initMotors() {
         // Keep empty loops; they exist for posterity for easy setting changes
@@ -113,7 +107,7 @@ public class Hardware {
             motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
         }
 
-        // TODo: print these coeffs
+        // TODO: print these coefficients
 
         // normal motor config
         for (DcMotorEx motor : new DcMotorEx[]{rightRearDriveMotor, rightFrontDriveMotor,

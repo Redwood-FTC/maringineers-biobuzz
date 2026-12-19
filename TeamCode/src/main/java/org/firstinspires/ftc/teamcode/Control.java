@@ -143,10 +143,5 @@ public class Control {
         drive.gamepadDrive();
         intake.runGamepad();
         launch.runGamepad();
-
-        // } else {
-        //     hardware.mediatorServo.setPosition(0);
-        // }
-        
     }
 }

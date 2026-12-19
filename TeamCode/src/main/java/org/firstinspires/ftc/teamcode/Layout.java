@@ -25,55 +25,51 @@ public class Layout {
         gamepad2 = opMode.gamepad2;
     }
 
-    boolean kickServoPressed = false;
+    boolean pinwheelServoPressed = false;
 
     /**
-     * Returns whether y on gamepad1 is pressed
+     * Runs the pinwheel servo
      *
-     * @return whether y on gamepad1 is pressed
+     * @return whether right bumper on gamepad1 is pressed
      */
-    public boolean triggerKickServo() {
-        if (gamepad1.y && !kickServoPressed) {
-            kickServoPressed = true;
+    public boolean pinwheelFlapperServo() {
+        if (gamepad1.right_bumper && !pinwheelServoPressed) {
+            pinwheelServoPressed = true;
             return true;
-        } else if (!gamepad1.y && kickServoPressed) {
-            kickServoPressed = false;
+        } else if (!gamepad1.right_bumper && pinwheelServoPressed) {
+            pinwheelServoPressed = false;
         }
         return false;
     }
 
-    boolean flapperServoPressed = false;
+    boolean intakePressed = false;
 
     /**
-     * Returns whether right bumper on gamepad1 is pressed
+     * Run the intake
      *
-     * @return whether y on gamepad1 is pressed
-     */
-    public boolean triggerFlapperServo() {
-        if (gamepad1.right_bumper && !flapperServoPressed) {
-            flapperServoPressed = true;
-            return true;
-        } else if (!gamepad1.right_bumper && flapperServoPressed) {
-            flapperServoPressed = false;
-        }
-        return false;
-    }
-
-    /**
-     * Returns whether a on gamepad1 is pressed
-     *
-     * @return whether a on gamepad 1 is pressed
+     * @return whether right bumper on gamepad 1 is pressed
      */
     public boolean intake() {
-        return gamepad1.right_bumper;
+        if (gamepad1.right_bumper && !intakePressed) {
+            intakePressed = true;
+            return true;
+        } else if (!gamepad1.right_bumper && pinwheelServoPressed) {
+            intakePressed = false;
+        }
+        return false;
     }
 
-    public boolean intakeRev() {
+    /**
+     * Reverse the intake
+     *
+     * @return whether left bumper on gamepad 1 is pressed
+     */
+    public boolean reverseIntake() {
         return gamepad1.left_bumper;
     }
 
     /**
-     * Returns whether b on gamepad 1 is pressed
+     * Run temporary aim (what's the point of this?)
      *
      * @return whether b on gamepad 1 is pressed
      */
@@ -101,72 +97,73 @@ public class Layout {
 
     /**
      * Controls turning the robot. Use triggers for rotation so controls are simpler.
+     *
+     * @return how far to turn
      */
     public double driveYawAmount() {
         return gamepad1.left_trigger - gamepad1.right_trigger;
     }
 
-    // public boolean belt() {
-    //   return gamepad1.y;
-    // }
-
-    boolean feed = false;
     boolean feedPressed = false;
+
+    /**
+     * Runs the feed servo
+     *
+     * @return whether Y is pressed
+     */
     public boolean feed() {
-      //   if (gamepad1.y && !feedPressed) {
-      //       feed = !feed;
-      //       feedPressed = true;
-      //   } else if (!gamepad1.y && feedPressed) {
-      //       feedPressed = false;
-      //   }
-
-      // return feed;
-
-      return gamepad1.y;
+        if (gamepad1.y && !feedPressed) {
+            feedPressed = true;
+            return true;
+        } else if (!gamepad1.y && feedPressed) {
+            feedPressed = false;
+        }
+        return false;
     }
 
-    // TODO
-    // DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
+    boolean launchPressed = false;
 
     /**
      * Runs the launch motor.
      *
      * @return whether X is pressed
      */
-    boolean launch = false;
-    boolean launchPressed = false;
     public boolean launch() {
         if (gamepad1.x && !launchPressed) {
-            launch = !launch;
             launchPressed = true;
+            return true;
         } else if (!gamepad1.x && launchPressed) {
             launchPressed = false;
         }
-        return launch;
+        return false;
     }
 
-    boolean swapFront = false;
     boolean swapFrontPressed = false;
-    public boolean swapFront() {
-        // TODO: this button is temporary/to be decided as we figure out our
-        // actual layout
 
+    /**
+     * Swap the front of the robot
+     *
+     * @return whether A on gamepad 1 is pressed
+     */
+    public boolean swapFront() {
         if (gamepad1.a && !swapFrontPressed) {
-            swapFront = !swapFront;
             swapFrontPressed = true;
+            return true;
         } else if (!gamepad1.a && swapFrontPressed) {
             swapFrontPressed = false;
         }
 
-      return swapFront;
+        return false;
     }
+
+
+    boolean increaseLaunchSpeedPressed = false;
 
     /**
      * Increases launch speed
      *
-     * @return if launch speed should be increased
+     * @return if dpad up is pressed
      */
-    boolean increaseLaunchSpeedPressed = false;
     public boolean increaseLaunchSpeed() {
         if (gamepad1.dpad_up && !increaseLaunchSpeedPressed) {
             increaseLaunchSpeedPressed = true;
@@ -182,7 +179,7 @@ public class Layout {
     /**
      * Decreases launch speed
      *
-     * @return whether launch speed should be decreased
+     * @return if dpad down is pressed
      */
     public boolean decreaseLaunchSpeed() {
         if (gamepad1.dpad_down && !decreaseLaunchSpeedPressed) {

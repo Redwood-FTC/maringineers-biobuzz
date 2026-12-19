@@ -22,42 +22,18 @@ public class Intake {
         this.opMode = opMode;
         this.hardware = hardware;
         this.layout = layout;
-
-        // kickServoState = false;
-        // hardware.kickServo.setPosition(0.0);
     }
 
     /**
      * Uses the gamepad inputs to manage the intake motor.
      */
     public void runGamepad() {
-        // if (layout.intake()) {
-        //     hardware.intakeMotor.setPower(1);
-        // } else {
-        //     hardware.intakeMotor.setPower(0);
-        // }
-
-        // if (layout.triggerKickServo()) {
-        //     kickServoState = !kickServoState;
-        //     hardware.kickServo.setPosition(kickServoState ? 1.0 : 0.0);
-        // }
-        // if (layout.triggerFlapperServo()) {
-
-        // }
-      if (layout.intake()) {
-        hardware.intakeMotor.setPower(1);
-      } else if (layout.intakeRev()) {
-        hardware.intakeMotor.setPower(-1);
-      } else {
-        hardware.intakeMotor.setPower(0);
-      }
-
-      // if (layout.belt()) {
-      //   hardware.leftBeltServo.setPower(1);
-      //   hardware.rightBeltServo.setPower(1);
-      // } else {
-      //   hardware.leftBeltServo.setPower(0);
-      //   hardware.rightBeltServo.setPower(0);
-      // }
+        if (layout.intake()) {
+            hardware.intakeMotor.setPower(1);
+        } else if (layout.reverseIntake()) {
+            hardware.intakeMotor.setPower(-1);
+        } else {
+            hardware.intakeMotor.setPower(0);
+        }
     }
 }
