@@ -25,22 +25,23 @@ public class Layout {
         gamepad2 = opMode.gamepad2;
     }
 
-    boolean pinwheelServoPressed = false;
+    // shouldn't be on same button as intake
+    // boolean pinwheelServoPressed = false;
 
-    /**
-     * Runs the pinwheel servo
-     *
-     * @return whether right bumper on gamepad1 is pressed
-     */
-    public boolean pinwheelFlapperServo() {
-        if (gamepad1.right_bumper && !pinwheelServoPressed) {
-            pinwheelServoPressed = true;
-            return true;
-        } else if (!gamepad1.right_bumper && pinwheelServoPressed) {
-            pinwheelServoPressed = false;
-        }
-        return false;
-    }
+    // /**
+    //  * Runs the pinwheel servo
+    //  *
+    //  * @return whether right bumper on gamepad1 is pressed
+    //  */
+    // public boolean pinwheelFlapperServo() {
+    //     if (gamepad1.right_bumper && !pinwheelServoPressed) {
+    //         pinwheelServoPressed = true;
+    //         return true;
+    //     } else if (!gamepad1.right_bumper && pinwheelServoPressed) {
+    //         pinwheelServoPressed = false;
+    //     }
+    //     return false;
+    // }
 
     boolean intakePressed = false;
 
@@ -86,6 +87,9 @@ public class Layout {
         return Math.pow(gamepad1.left_stick_y, 3);
     }
 
+     // TODO
+-    // DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
+
     /**
      * Controls strafing the robot.
      *
@@ -121,49 +125,50 @@ public class Layout {
         return false;
     }
 
-    boolean launchPressed = false;
-
     /**
      * Runs the launch motor.
      *
      * @return whether X is pressed
      */
+    boolean launch = false;
+    boolean launchPressed = false;
     public boolean launch() {
         if (gamepad1.x && !launchPressed) {
+            launch = !launch;
             launchPressed = true;
-            return true;
         } else if (!gamepad1.x && launchPressed) {
             launchPressed = false;
         }
-        return false;
+        return launch;
     }
 
-    boolean swapFrontPressed = false;
-
+  
     /**
      * Swap the front of the robot
      *
      * @return whether A on gamepad 1 is pressed
      */
+    boolean swapFrontPressed = false;
+    boolean swapFront = false;
     public boolean swapFront() {
         if (gamepad1.a && !swapFrontPressed) {
             swapFrontPressed = true;
-            return true;
+            swapFront = !swapFront;
         } else if (!gamepad1.a && swapFrontPressed) {
             swapFrontPressed = false;
         }
 
-        return false;
+        return swapFront;
     }
 
 
-    boolean increaseLaunchSpeedPressed = false;
 
     /**
      * Increases launch speed
      *
      * @return if dpad up is pressed
      */
+    boolean increaseLaunchSpeedPressed = false;
     public boolean increaseLaunchSpeed() {
         if (gamepad1.dpad_up && !increaseLaunchSpeedPressed) {
             increaseLaunchSpeedPressed = true;
@@ -174,13 +179,13 @@ public class Layout {
         return false;
     }
 
-    boolean decreaseLaunchSpeedPressed = false;
 
     /**
      * Decreases launch speed
      *
      * @return if dpad down is pressed
      */
+    boolean decreaseLaunchSpeedPressed = false;
     public boolean decreaseLaunchSpeed() {
         if (gamepad1.dpad_down && !decreaseLaunchSpeedPressed) {
             decreaseLaunchSpeedPressed = true;
