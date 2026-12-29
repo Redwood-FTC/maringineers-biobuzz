@@ -43,18 +43,18 @@ public class Layout {
     //     return false;
     // }
 
-    boolean intakePressed = false;
 
     /**
      * Run the intake
      *
      * @return whether right bumper on gamepad 1 is pressed
      */
+    boolean intakePressed = false;
     public boolean intake() {
         if (gamepad1.right_bumper && !intakePressed) {
             intakePressed = true;
             return true;
-        } else if (!gamepad1.right_bumper && pinwheelServoPressed) {
+        } else if (!gamepad1.right_bumper && intakePressed) {
             intakePressed = false;
         }
         return false;
@@ -88,7 +88,7 @@ public class Layout {
     }
 
      // TODO
--    // DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
+     // DO THE NEEDFUL REFACTOR OF SPECIFIC LOGIC
 
     /**
      * Controls strafing the robot.

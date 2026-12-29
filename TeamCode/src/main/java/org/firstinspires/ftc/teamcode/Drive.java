@@ -51,11 +51,29 @@ public class Drive {
         // follower.startTeleopDrive();
     }
 
+    double oldTime;
+    double newTime;
+    double loopTime;
+    double frequency;
+    
+    public void start() {
+        resetRuntime();
+        oldTime = getRunTime();
+    }
+
     /**
      * Updates the follower
      */
     public void update() {
         // follower.update();
+        updatePathing();
+    }
+
+    public void updatePathing() {
+        newTime = getRuntime();
+        loopTime = newTime-oldTime;
+        frequency = 1/loopTime;
+        oldTime = newTime;
     }
 
     /**
@@ -68,6 +86,23 @@ public class Drive {
         telemetry.addData("Left rear power", hardware.leftRearDriveMotor.getPower());
         telemetry.addData("Right front power", hardware.rightFrontDriveMotor.getPower());
         telemetry.addData("Right rear power", hardware.rightRearDriveMotor.getPower());
+
+        
+        telemetry.addData("Status", "Initialized");
+        telemetry.addData("X offset (mm)", hardware.odom.getXOffset(DistanceUnit.MM));
+        telemetry.addData("Y offset (mm)", hardware.odom.getYOffset(DistanceUnit.MM));
+        telemetry.addData("Status", "Initialized");
+        telemetry.addData("X offset", odom.getXOffset(DistanceUnit.MM));
+        telemetry.addData("Y offset", odom.getYOffset(DistanceUnit.MM));
+        telemetry.addData("Device Version Number:", odom.getDeviceVersion());
+        telemetry.addData("Heading Scalar", odom.getYawScalar());
+        telemetry.update();
+        telemetry.addData("Device Version Number:", hardware.odom.getDeviceVersion());
+        telemetry.addData("Heading Scalar", hardware.odom.getYawScalar());
+
+        telemetry.addData("Status", odom.getDeviceStatus());
+        telemetry.addData("Pinpoint Frequency", odom.getFrequency()); //prints/gets the current refresh rate of the Pinpoint
+        telemetry.addData("REV Hub Frequency: ", frequency); //prints the control system refresh rate
     }
 
     /**

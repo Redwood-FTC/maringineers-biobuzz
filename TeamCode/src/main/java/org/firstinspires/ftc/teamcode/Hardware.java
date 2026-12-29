@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -9,6 +11,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 // TODO: do we want to have the methods to specifically control the physical hardware in here, or in
 //  the more specific class? Determine that once we start doing some of that - if it's pretty
@@ -36,6 +40,8 @@ public class Hardware {
 
     public Limelight3A limelight;
 
+    public GoBildaPinpointDriver odom;
+
     /**
      * Initialise the motors, encoders, servos, and limelight.
      *
@@ -61,6 +67,12 @@ public class Hardware {
     }
 
     private void initDigitalDevices() {
+        odom = hardwareMap.get(GoBildaPinpointDriver.class,"odom");
+        // TODO
+        odom.setOffsets(-84.0, -168.0, DistanceUnit.MM); //these are tuned for 3110-0002-0001 Product Insight #1
+        odom.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        odom.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        odom.resetPosAndIMU();
     }
 
     /**

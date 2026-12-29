@@ -77,6 +77,7 @@ public class Control {
      */
     public void start() {
         started = true;
+        drive.start();
     }
 
     /**
